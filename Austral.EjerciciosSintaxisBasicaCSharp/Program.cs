@@ -50,7 +50,7 @@ Console.WriteLine($"¿El ingreso anual es mayor a 1000? {esIngresoMayorA1000}");
 //    y tiene que pagar 12% de impuestos al estado.
 
 double impuestos = 0.12; // 12% de impuestos
-double ingresoMensualNeto = (ingresoAnual / 12) * (1 - impuestos);
+double ingresoMensualNeto = ingresoMensualCalculado * (1 - impuestos);
 Console.WriteLine($"El ingreso mensual neto después de impuestos es de {ingresoMensualNeto}");
 
 
@@ -63,20 +63,97 @@ Console.WriteLine($"El ingreso mensual neto después de impuestos es de {ingreso
 //     - Si tiene Entre 11 y 50 → "Pyme"
 //     - Si tiene más de 50 → "Big"
 
+int cantidadEmpleadosEmpresa = 150;
+
+if (cantidadEmpleadosEmpresa <= 10)
+{
+    Console.WriteLine("Startup");
+}
+else if (cantidadEmpleadosEmpresa <= 50)
+{
+    Console.WriteLine("Pyme");
+}
+else
+{
+    Console.WriteLine("Big");
+}
+
+string cliente = "mayorista";
+switch (cliente)
+{
+    case "mayorista":
+        Console.WriteLine("Precio con descuento del 20%");
+        break;
+    case "minorista":
+        Console.WriteLine("Precio con descuento del 50%");
+        break;
+    case "cliente final":
+        Console.WriteLine("Precio con descuento del 80%");
+        break;
+    default:
+        Console.WriteLine("Tipo de cliente no reconocido");
+        break;
+}
+   
 // b) En base al monto de inversión de una empresa, clasificar la inversión como:
 //     - Si es menor a 10,000 → "Baja"
 //     - Si está entre 10,000 y 100,000 → "Media"
 //     - Si es mayor a 100,000 → "Alta"
 
+double montoInversion = 75000.00;
+
+if (montoInversion < 10000)
+{
+    Console.WriteLine("Baja");
+}
+else if (montoInversion <= 100000)
+{
+    Console.WriteLine("Media");
+}
+else
+{
+    Console.WriteLine("Alta");
+}
+
 // c) Según el tipo de cliente ("mayorista" o "minorista"), mostrar el precio final de un producto con descuento si corresponde:
 //     - Si es mayorista → 20% de descuento
 //     - Si es minorista → precio completo
+
+string tipoCliente = "mayorista";
+double precioProducto = 100.00;
+
+if (tipoCliente == "mayorista")
+{
+    double descuento = 0.20; // 20% de descuento
+    double precioFinal = precioProducto * (1 - descuento);
+    Console.WriteLine($"Precio final para mayorista: {precioFinal}");
+}
+else if (tipoCliente == "minorista")
+{
+    Console.WriteLine($"Precio final para minorista: {precioProducto}");
+}
+else
+{
+    Console.WriteLine("Tipo de cliente no reconocido");
+}
 
 // d) Una distribuidora tiene 20 unidades de cerveza en stock. Un cliente solicita 25 unidades.
 //    Verificar si hay suficiente stock para concretar la venta:
 //     - Si alcanza, mostrar por consola: "Venta confirmada. Cervezas en stock suficientes."
 //     - Si no alcanza, mostrar: "No hay suficientes cervezas en stock. Faltan X unidades."
 //       (donde X debe calcularse dinámicamente en base a las variables)
+
+int stockCervezas = 20;
+int unidadesSolicitadas = 25;
+if (unidadesSolicitadas <= stockCervezas)
+{
+    Console.WriteLine("Venta confirmada. Cervezas en stock suficientes.");
+}
+else
+{
+    int unidadesFaltantes = unidadesSolicitadas - stockCervezas;
+    Console.WriteLine($"No hay suficientes cervezas en stock. Faltan {unidadesFaltantes} unidades.");
+}
 
 
 // ==========
@@ -85,13 +162,40 @@ Console.WriteLine($"El ingreso mensual neto después de impuestos es de {ingreso
 
 // a) Mostrar los primeros 10 números naturales usando un for.
 
+for (int i = 1; i <= 10; i++) // for (inicializar, condicion, actualizacion) {}
+{
+    Console.WriteLine(i);
+}
+
 // b) Dado este array que representa las ventas de una empresa:
 //    int[] ventasMensuales = { 1000, 1200, 950, 1100 };
 //    Sumar las ventas mensuales con un foreach y mostrar el total por consola.
 
+int[] ventasMensuales = { 1000, 1200, 950, 1100 };
+int totalVentas = 0;
+
+foreach (int venta in ventasMensuales)
+{
+    totalVentas += venta;
+}
+Console.WriteLine($"El total de ventas mensuales es: {totalVentas}");
+
 // c) Hacer una cuenta regresiva del 5 al 1 con while.
 
+int cuentaRegresiva = 5;
+while (cuentaRegresiva > 0)
+{
+    Console.WriteLine(cuentaRegresiva);
+    cuentaRegresiva--;
+}
+
 // d) Simular un login: pedir usuario hasta que ingrese "admin" con do-while.
+string usuario;
+do
+{
+    Console.Write("Ingrese el usuario: ");
+    usuario = Console.ReadLine();
+} while (usuario != "admin");
 
 
 // =============
