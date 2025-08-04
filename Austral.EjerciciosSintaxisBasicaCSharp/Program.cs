@@ -4,12 +4,22 @@
 
 // a) Declarar una variable con el nombre de una empresa y mostrarla por consola.
 
+string nombreEmpresa = "Facultad Austral";
+Console.WriteLine(nombreEmpresa); 
+
 // b) Declarar una variable con la cantidad de empleados y mostrarla por consola.
+
+int cantidadEmpleados = 150;
+Console.WriteLine(cantidadEmpleados);
 
 // c) Declarar una variable decimal con el ingreso mensual estimado.
 
+decimal ingresoMensual = 175000.50m;
+Console.WriteLine(ingresoMensual);
+
 // d) Mostrar por consola un mensaje que diga el nombre de la empresa, cantidad e empleados e ingreso.
 
+Console.WriteLine($"La empresa {nombreEmpresa} tiene {cantidadEmpleados} empleados y un ingreso mensual de {ingresoMensual} millones.");
 
 // ==============
 // 2. Operadores
@@ -17,13 +27,31 @@
 
 // a) Declarar dos precios de productos y calcular el total de los dos con IVA.
 
+double precioProducto1 = 550.00;
+double precioProducto2 = 750.00;
+double iva = 0.21; // IVA del 21%
+double totalConIva = (precioProducto1 + precioProducto2) * (1 + iva);
+
+Console.WriteLine($"El total de los productos con IVA es de: {totalConIva}");
+
 // b) En base a la siguiente variable -> int ingresoAnual = 1500;
 //    Hacer otra variable que represente el ingreso mensual y mostrarla por consola.
 
+int ingresoAnual = 1500;
+int ingresoMensualCalculado = ingresoAnual / 12;
+Console.WriteLine($"El ingreso mensual calculado es de {ingresoMensualCalculado}");
+
 // c) Crear una variable que represente si el ingreso anual es mayor a 1000 o no.
+
+bool esIngresoMayorA1000 = ingresoAnual > 1000;
+Console.WriteLine($"¿El ingreso anual es mayor a 1000? {esIngresoMayorA1000}");
 
 // d) Calcular cuánto gana una empresa por mes si su ingreso anual es 1500
 //    y tiene que pagar 12% de impuestos al estado.
+
+double impuestos = 0.12; // 12% de impuestos
+double ingresoMensualNeto = (ingresoAnual / 12) * (1 - impuestos);
+Console.WriteLine($"El ingreso mensual neto después de impuestos es de {ingresoMensualNeto}");
 
 
 // ==========================
